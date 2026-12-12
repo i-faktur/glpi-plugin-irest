@@ -38,6 +38,21 @@
             "write": true
         },
         {
+            "key": "projecttask",
+            "bits": 1024,
+            "write": true
+        },
+        {
+            "key": "project",
+            "bits": 1024,
+            "write": false
+        },
+        {
+            "key": "project",
+            "bits": 6,
+            "write": true
+        },
+        {
             "key": "queuednotification",
             "bits": 1,
             "write": false
@@ -56,6 +71,11 @@
             "key": "ticket",
             "bits": 1024,
             "write": false
+        },
+        {
+            "key": "ticket",
+            "bits": 6,
+            "write": true
         },
         {
             "key": "user",
