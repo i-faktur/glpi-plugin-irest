@@ -20,17 +20,17 @@ test register `irest-glpi:REF-0002` (hub), never this file
 
 No open P0.
 
-- P1 — Release version 1.3.0 (commit `3a04788`)
 
 ## Current development
 
 Nothing below is done; everything is done on approval.
 
-- [ ] [P1] (decision-maker) Release version 1.3.0 (commit `3a04788`, tab
+- [x] [P1] (decision-maker) Release version 1.3.0 (commit `3a04788`, tab
       "Affair" of the projects and state "Annulé"): date of the
       `CHANGELOG.md` section "[Unreleased] - 1.3.0", tag `v1.3.0` and push;
       the release workflow builds the archive that `irest.xml` already
-      points to
+      points to. Done on 2026-12-16, on the decision-maker's order; trials
+      R-001 to R-005 of the register still to run
 - [ ] [P2] (decision-maker) Affairs of quoted services in push mode: the
       tab "Affair" works in read mode only (decision of 2026-12-16, as for
       the Dolibarr companion); showing them in push mode needs i-REST to
@@ -103,10 +103,10 @@ line of "Current development" above.
 - [ ] [P2] (decision-maker) Q6: lot 6 of the i-REST rights control, signal
       the default profile of new users and the notification "Password
       initialization" (irest-glpi:SPEC-0003); default: yes
-- [ ] [P2] (decision-maker) Q7: add to `CHANGELOG.md` and to the version
+- [x] [P2] (decision-maker) Q7: add to `CHANGELOG.md` and to the version
       table of `README.md` the rights of the quoted services added to the
       manifest by `043d1b1` (irest-glpi:SPEC-0004); default: with the
-      release 1.3.0
+      release 1.3.0. Done with the release 1.3.0, on 2026-12-16
 - [ ] [P2] (decision-maker) Q8: try the console command
       `plugins:irest:install` on the development master
       (irest-glpi:SPEC-0004); default: yes, test register R-021

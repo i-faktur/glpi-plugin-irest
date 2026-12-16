@@ -2,7 +2,7 @@
 
 All notable changes of iRest for GLPI. Versions follow [Semantic Versioning](https://semver.org/).
 
-## [Unreleased] - 1.3.0
+## [1.3.0] - 2026-12-16
 
 ### Added
 - Tab "Affair" on the projects (irest:SPEC-0013), standard interface, mode read only: the profitability of the
@@ -13,6 +13,8 @@ All notable changes of iRest for GLPI. Versions follow [Semantic Versioning](htt
 - The installation creates the project state "Annulé", given by i-REST to the project tasks of the lines removed
   from a quote, when GLPI has none of this name; an existing state is left as it is, and the state is kept at the
   uninstallation.
+- The automatic setup gives the rights of the workflow of quoted services of i-REST (`quote_projects`): projects
+  and project tasks, tickets. The manifest (`install/manifest.json`) is regenerated from i-REST.
 
 ## [1.2.1] - 2026-11-26
 
