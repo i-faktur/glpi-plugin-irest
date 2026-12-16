@@ -20,7 +20,7 @@ test register `irest-glpi:REF-0002` (hub), never this file
 
 No open P0.
 
-- P1 — Retrospective (socle:FLOW-0008), then gate (socle:FLOW-0007, PORTES)
+- P1 — Gate (socle:FLOW-0007, PORTES); retrospective done on 2026-12-16
 - P1 — Release version 1.3.0 (commit `3a04788`)
 
 ## Current development
@@ -48,7 +48,7 @@ Hub: `../codex-fondations`. Entry report: hub `TODO.md`, section
 2026-12-16). Former context archived as
 `#Archives/glpi-plugin-irest-contexte.2026-12-16.md`.
 
-- [ ] [P1] Run the retrospective (socle:FLOW-0008) on the code, the git
+- [x] [P1] Run the retrospective (socle:FLOW-0008) on the code, the git
       history (10 commits from 2026-10-31, tags `v1.1.0`, `v1.2.0` and
       `v1.2.1`), the `CHANGELOG.md` and `README.md`, the notes in
       `.claude/notes/` and the archived context
@@ -56,14 +56,51 @@ Hub: `../codex-fondations`. Entry report: hub `TODO.md`, section
       `#Archives/glpi-plugin-irest-CLAUDE.2026-11-22.md`), and the
       decisions recorded on the i-REST side (irest:ADR-0007,
       irest:REF-0001, i-REST notes); it rebuilds the project manifest and
-      the ADR "Technical environment", with a coverage matrix
-- [ ] [P1] (decision-maker) Audience, real stage of the project
+      the ADR "Technical environment", with a coverage matrix. Done on
+      2026-12-16: irest-glpi:REPORT-0001 (367 lines, validated by the
+      decision-maker), FOUND-0001 and ADR-0001 signed, SPEC-0001 to
+      SPEC-0005 in draft
+- [x] [P1] (decision-maker) Audience, real stage of the project
       (socle:FLOW-0006) and central bet: instructed by the retrospective,
-      settled by the decision-maker
+      settled by the decision-maker. Done on 2026-12-16: questions Q1 to
+      Q3 of irest-glpi:REPORT-0001, recorded in irest-glpi:FOUND-0001
 - [x] [P1] Activate the test register (local:STD-0010, T2): register
       irest-glpi:REF-0002, test data irest-glpi:REF-0003, line in
       `PILOTAGE.md`, section 11, initial inventory. Done on 2026-12-16
       (irest-glpi:REF-0001, J-003)
+
+## Questions of the retrospective
+
+Open questions of irest-glpi:REPORT-0001 (2026-12-16), each with the
+default the agent proposed; detail in the draft named. Q9 is the release
+line of "Current development" above.
+
+- [ ] [P2] (decision-maker) Q5: accept the list of API versions decided by
+      irest:ADR-0007, D7 instead of the strict equality `API_VERSION = 1`
+      (irest-glpi:SPEC-0002); default: yes, with the next version
+- [ ] [P2] (decision-maker) Q6: lot 6 of the i-REST rights control, signal
+      the default profile of new users and the notification "Password
+      initialization" (irest-glpi:SPEC-0003); default: yes
+- [ ] [P2] (decision-maker) Q7: add to `CHANGELOG.md` and to the version
+      table of `README.md` the rights of the quoted services added to the
+      manifest by `043d1b1` (irest-glpi:SPEC-0004); default: with the
+      release 1.3.0
+- [ ] [P2] (decision-maker) Q8: try the console command
+      `plugins:irest:install` on the development master
+      (irest-glpi:SPEC-0004); default: yes, test register R-021
+- [ ] [P2] (decision-maker) Q10: PHPStan and PHP-CS-Fixer, required by
+      local:STD-0006 (irest-glpi:ADR-0001); default: not for now
+- [ ] [P3] (decision-maker) Q4: balance of the bank of hours on the ticket,
+      and a tile "Banks of hours" on the home page of the simplified
+      interface (irest-glpi:SPEC-0001); default: yes, later
+- [ ] [P3] (decision-maker) Q11: say in the development section of
+      `README.md` that the `.mo` files are compiled by a Python script on
+      the NAS (irest-glpi:ADR-0001); default: with the next release
+- [ ] [P3] (decision-maker) Q12: write "11 (not tried yet)" in `README.md`
+      until GLPI 11 is tried (irest-glpi:ADR-0001); default: with the next
+      release
+- [ ] [P3] (decision-maker) Q13: show the recommended version and the
+      download link given by `/status` (irest-glpi:SPEC-0002); default: yes
 
 ## Trials to do (version 1.3.0, commit `3a04788`)
 
