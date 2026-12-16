@@ -1,0 +1,56 @@
+{# Tab "Affair" of a project: profitability of the affair of quoted services, as i-REST computes it (read only) #}
+<div class="container-fluid im-rst-affair">
+    {% if error %}
+        <div class="alert alert-warning" role="alert">{{ error }}</div>
+    {% elseif not_affair %}
+        <p class="text-muted">{{ __('This project is not the one of an affair of quoted services in i-REST.', 'irest') }}</p>
+    {% else %}
+        <p class="text-muted">{{ __('Time planned on the quote, spent within the package, overrun and supplements, as i-REST computes them. The overrun is billed only when it is decided in Dolibarr (tab "Affair" of the quote, the order or the invoice).', 'irest') }}</p>
+        <table class="table table-sm w-auto mb-3">
+            <tbody>
+                <tr><th>{{ __('Customer', 'irest') }}</th><td>{{ affair.customer }}</td></tr>
+                <tr><th>{{ __('Documents of the affair', 'irest') }}</th><td>{{ affair.documents }}</td></tr>
+                <tr><th>{{ __('State', 'irest') }}</th><td>{{ affair.state }}</td></tr>
+            </tbody>
+        </table>
+        {% if affair.time_unread %}
+            <div class="alert alert-warning" role="alert">{{ __('i-REST could not read the time spent in GLPI: only the planned time is given.', 'irest') }}</div>
+        {% endif %}
+        <table class="table table-hover">
+            <thead><tr>
+                <th>{{ __('Line', 'irest') }}</th>
+                <th class="text-end">{{ __('Planned (h)', 'irest') }}</th><th class="text-end">{{ __('Spent (h)', 'irest') }}</th>
+                <th class="text-end">{{ __('Overrun (h)', 'irest') }}</th><th class="text-end">{{ __('Billed again (h)', 'irest') }}</th>
+                <th class="text-end">{{ __('Supplements (h)', 'irest') }}</th>
+            </tr></thead>
+            <tbody>
+            {% for line in affair.lines %}
+                <tr{% if line.cancelled %} class="text-muted"{% endif %}>
+                    <td>{{ line.description|length > 80 ? line.description|slice(0, 79) ~ '…' : line.description }}
+                        {% if line.ticket %} <small>(<a href="{{ ticket_url ~ line.ticket }}">#{{ line.ticket }}</a>)</small>{% endif %}
+                        {% if line.cancelled %} <small>({{ __('line removed', 'irest') }})</small>{% endif %}
+                    </td>
+                    <td class="text-end">{{ line.planned }}</td>
+                    <td class="text-end">{{ line.spent }}</td>
+                    <td class="text-end">{{ line.overrun }}</td>
+                    <td class="text-end">{{ line.rebilled }}</td>
+                    <td class="text-end">{{ line.supplements }}</td>
+                </tr>
+            {% endfor %}
+                <tr>
+                    <td>Divers{% if affair.misc.ticket %} <small>(<a href="{{ ticket_url ~ affair.misc.ticket }}">#{{ affair.misc.ticket }}</a>)</small>{% endif %}</td>
+                    <td></td><td></td><td></td><td></td>
+                    <td class="text-end">{{ affair.misc.supplements }}</td>
+                </tr>
+            </tbody>
+            <tfoot><tr class="fw-bold">
+                <td>{{ __('Total', 'irest') }}</td>
+                <td class="text-end">{{ affair.totals.planned }}</td>
+                <td class="text-end">{{ affair.totals.spent }}</td>
+                <td class="text-end">{{ affair.totals.overrun }}</td>
+                <td class="text-end">{{ affair.totals.rebilled }}</td>
+                <td class="text-end">{{ affair.totals.supplements }}</td>
+            </tr></tfoot>
+        </table>
+    {% endif %}
+</div>

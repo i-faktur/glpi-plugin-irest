@@ -3,7 +3,7 @@
 # This file is distributed under the same license as the plugin (GPL-3.0-or-later).
 msgid ""
 msgstr ""
-"Project-Id-Version: iRest for GLPI 1.2.0\n"
+"Project-Id-Version: iRest for GLPI 1.3.0\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -349,3 +349,63 @@ msgstr "Générer de nouveaux jetons ? Les anciens cesseront de fonctionner."
 
 msgid "Prerequisites of the workflows"
 msgstr "Prérequis des workflows"
+
+msgid "Affair"
+msgstr "Affaire"
+
+msgid "Billed again (h)"
+msgstr "Refacturé (h)"
+
+msgid "Documents of the affair"
+msgstr "Documents de l'affaire"
+
+msgid "Draft invoice: each billing run completes it"
+msgstr "Facture brouillon : chaque facturation la complète"
+
+msgid "Invoice validated: the figures no longer change"
+msgstr "Facture validée : les chiffres ne changent plus"
+
+msgid "Line"
+msgstr "Ligne"
+
+msgid "No invoice yet: the supplements wait for it"
+msgstr "Pas encore de facture : les suppléments l'attendent"
+
+msgid "Overrun (h)"
+msgstr "Dépassement (h)"
+
+msgid "Planned (h)"
+msgstr "Prévu (h)"
+
+msgid "Project tasks of the lines removed from a quote (i-REST, quoted services)."
+msgstr "Tâches de projet des lignes retirées d'un devis (i-REST, prestations sur devis)."
+
+msgid "Spent (h)"
+msgstr "Passé (h)"
+
+msgid "Supplements (h)"
+msgstr "Suppléments (h)"
+
+msgid "The affairs of quoted services are shown in mode read only (Setup > General, tab iRest)."
+msgstr "Les affaires des prestations sur devis ne s'affichent qu'en mode lecture (Configuration > Générale, onglet iRest)."
+
+msgid "This project is not the one of an affair of quoted services in i-REST."
+msgstr "Ce projet n'est celui d'aucune affaire de prestations sur devis dans i-REST."
+
+msgid "Time planned on the quote, spent within the package, overrun and supplements, as i-REST computes them. The overrun is billed only when it is decided in Dolibarr (tab \"Affair\" of the quote, the order or the invoice)."
+msgstr "Temps prévu au devis, passé dans le forfait, dépassement et suppléments, tels qu'i-REST les calcule. Le dépassement n'est facturé que s'il est décidé dans Dolibarr (onglet « Affaire » du devis, de la commande ou de la facture)."
+
+msgid "Total"
+msgstr "Total"
+
+msgid "i-REST cannot read GLPI for the moment. Try again later."
+msgstr "i-REST ne peut pas lire GLPI pour le moment. Réessayez plus tard."
+
+msgid "i-REST could not read the time spent in GLPI: only the planned time is given."
+msgstr "i-REST n'a pas pu lire le temps passé dans GLPI : seul le temps prévu est donné."
+
+msgid "i-REST has no workflow of quoted services for this GLPI."
+msgstr "i-REST n'a aucun workflow de prestations sur devis pour ce GLPI."
+
+msgid "line removed"
+msgstr "ligne retirée"

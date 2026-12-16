@@ -2,6 +2,18 @@
 
 All notable changes of iRest for GLPI. Versions follow [Semantic Versioning](https://semver.org/).
 
+## [Unreleased] - 1.3.0
+
+### Added
+- Tab "Affair" on the projects (irest:SPEC-0013), standard interface, mode read only: the profitability of the
+  affair of quoted services of the project, as i-REST computes it (`GET /api/v1/quote-projects/affair?project=`),
+  line by line (planned, spent within the package, overrun, overrun billed again, supplements), the task "Divers",
+  the totals and the state of the invoice of the affair. The overruns are decided in Dolibarr. In mode push, the tab
+  says it needs the mode read: i-REST writes no document of the affairs.
+- The installation creates the project state "Annulé", given by i-REST to the project tasks of the lines removed
+  from a quote, when GLPI has none of this name; an existing state is left as it is, and the state is kept at the
+  uninstallation.
+
 ## [1.2.1] - 2026-11-26
 
 ### Fixed

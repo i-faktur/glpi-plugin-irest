@@ -8,6 +8,7 @@
  * @link      https://www.i-motion.fr
  */
 
+use GlpiPlugin\Irest\Affair;
 use GlpiPlugin\Irest\Config;
 use GlpiPlugin\Irest\Document;
 use GlpiPlugin\Irest\Installer;
@@ -20,7 +21,8 @@ use GlpiPlugin\Irest\Profile;
  * (Super-Admin by default): banks of hours (my customer and all the customers), data sent by i-REST (all); the
  * others are ticked one by one. A later installation keeps the choices made on the profiles. On a GLPI not yet
  * configured for i-REST, the base of its installation is then created (Installer); its failure never blocks the
- * installation of the plugin, the page "Preparation" shows what is missing.
+ * installation of the plugin, the page "Preparation" shows what is missing. The project state "Annulé" of the quoted
+ * services is created when missing, and kept at the uninstallation.
  */
 function plugin_irest_install(): bool
 {
@@ -45,6 +47,7 @@ function plugin_irest_install(): bool
     }
     Config::install();
     Document::install();
+    Affair::installCancelledState();
 
     try {
         $installer = new Installer();

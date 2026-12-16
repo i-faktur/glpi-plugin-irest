@@ -9,12 +9,13 @@
  */
 
 use Glpi\Plugin\Hooks;
+use GlpiPlugin\Irest\Affair;
 use GlpiPlugin\Irest\Config;
 use GlpiPlugin\Irest\HoursBankMenu;
 use GlpiPlugin\Irest\Profile;
 
 /** Version of the plugin (SemVer, see CHANGELOG.md). */
-define('PLUGIN_IREST_VERSION', '1.2.1');
+define('PLUGIN_IREST_VERSION', '1.3.0');
 
 /** Oldest GLPI version supported. */
 define('PLUGIN_IREST_MIN_GLPI_VERSION', '11.0.0');
@@ -41,6 +42,8 @@ function plugin_init_irest(): void
 
     Plugin::registerClass(Config::class, ['addtabon' => \Config::class]);
     Plugin::registerClass(Profile::class, ['addtabon' => \Profile::class]);
+    // Tab "Affair" of the projects (irest:SPEC-0013), in the standard interface
+    Plugin::registerClass(Affair::class, ['addtabon' => \Project::class]);
 
     if (Session::haveRight('config', UPDATE)) {
         $PLUGIN_HOOKS[Hooks::CONFIG_PAGE]['irest'] = 'front/config.form.php';

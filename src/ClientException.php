@@ -12,7 +12,8 @@ namespace GlpiPlugin\Irest;
 
 /**
  * Failure of a call to i-REST, by short code: not_configured, not_pushed, unauthorized, unsupported_version,
- * not_linked, unavailable, invalid_response.
+ * not_linked, unavailable, invalid_response, and for the affairs of quoted services read_mode_only, no_workflow,
+ * no_affair, glpi_unavailable.
  */
 final class ClientException extends \RuntimeException
 {
@@ -36,6 +37,10 @@ final class ClientException extends \RuntimeException
             'unsupported_version' => __('The version of i-REST is not supported by this version of the plugin.', 'irest'),
             'not_linked'          => __('Your entity is not linked to a customer in i-REST.', 'irest'),
             'unavailable'         => __('i-REST cannot be reached for the moment. Try again later.', 'irest'),
+            'read_mode_only'      => __('The affairs of quoted services are shown in mode read only (Setup > General, tab iRest).', 'irest'),
+            'no_workflow'         => __('i-REST has no workflow of quoted services for this GLPI.', 'irest'),
+            'no_affair'           => __('This project is not the one of an affair of quoted services in i-REST.', 'irest'),
+            'glpi_unavailable'    => __('i-REST cannot read GLPI for the moment. Try again later.', 'irest'),
             default               => __('i-REST gave an unexpected answer.', 'irest'),
         };
     }

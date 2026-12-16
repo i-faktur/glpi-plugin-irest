@@ -27,6 +27,9 @@ final class Client
     /** Version of the API of i-REST this plugin speaks. */
     public const API_VERSION = 1;
 
+    /** Error codes of the routes of the quoted services kept as the reason of the failure. */
+    private const AFFAIR_ERRORS = ['no_workflow', 'no_affair', 'glpi_unavailable'];
+
     /**
      * @param string $url     address of i-REST, without trailing slash
      * @param string $apiKey  key of the API of i-REST
@@ -129,6 +132,18 @@ final class Client
     }
 
     /**
+     * Affair of quoted services of a GLPI project, line by line, as i-REST computes it (mode "read" only).
+     *
+     * @return array<string, mixed>
+     *
+     * @throws ClientException "no_affair" when the project is not the one of an affair, "read_mode_only" in mode "push"
+     */
+    public function affair(int $projectId): array
+    {
+        return $this->call('GET', 'quote-projects/affair', ['project' => (string) $projectId]);
+    }
+
+    /**
      * Calls the API and decodes its JSON answer.
      *
      * @param array<string, string> $query
@@ -141,6 +156,11 @@ final class Client
     private function call(string $method, string $path, array $query = [], ?array $body = null): array
     {
         if ($this->push) {
+            if (str_starts_with($path, 'quote-projects/')) {
+                // i-REST writes no document of the affairs: they need the mode "read"
+                throw new ClientException('read_mode_only');
+            }
+
             return $this->local($method, $path, $query, $body);
         }
         $options = [
@@ -169,6 +189,9 @@ final class Client
         }
         if ($code === 404 && is_array($answer) && ($answer['error'] ?? null) === 'not_linked') {
             throw new ClientException('not_linked');
+        }
+        if ($code !== 200 && is_array($answer) && in_array($answer['error'] ?? null, self::AFFAIR_ERRORS, true)) {
+            throw new ClientException((string) $answer['error']);
         }
         if ($code !== 200 || !is_array($answer)) {
             Toolbox::logInFile('irest', sprintf('%s %s: HTTP %d' . PHP_EOL, $method, $path, $code));

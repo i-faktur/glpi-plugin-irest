@@ -18,6 +18,11 @@ creates what i-REST declares, in one of two modes chosen in its configuration:
   customer or by hours left, few or no hours left highlighted; the name of a customer opens its detail. Both values
   of the right are given at installation to the profiles that may update the configuration of GLPI (Super-Admin by
   default); the other profiles are ticked one by one.
+- **Tab "Affair"** of the projects (standard interface, mode read only): profitability of the affair of quoted
+  services of the project, as i-REST computes it, line by line (planned, spent within the package, overrun, overrun
+  billed again, supplements) and the state of its invoice. Read only: the overruns are decided in Dolibarr. The
+  installation also creates the project state "Annulé" that i-REST gives to the tasks of the lines removed from a
+  quote, when GLPI has none of this name; it is kept at the uninstallation.
 - **Preparation** (link of the configuration): what the workflows of i-REST need in this GLPI (e.g. the group of
   the users synced with Dolibarr), with its state; the missing elements are created with the rights of the
   administrator signed in, nothing that exists is changed. The state is sent back to i-REST, which refuses to turn
@@ -43,6 +48,7 @@ push).
 | 1.1.0 | 1.0.0 or later | read, push |
 | 1.2.0 | 1.0.0 or later | read, push, setup at the installation (manifest exported by i-REST) |
 | 1.2.1 | 1.0.0 or later | as 1.2.0, the setup also gives the rights of the GLPI metrics |
+| 1.3.0 | with the routes `/api/v1/quote-projects` | as 1.2.1; tab "Affair" of the projects in read only, state "Annulé" |
 
 Version 1.0.0 was never released. i-REST 1.0.0-rc.1 and 1.0.0-rc.2 have no API for the companion applications.
 
