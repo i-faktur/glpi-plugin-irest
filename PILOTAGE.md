@@ -79,11 +79,23 @@ Environments running the plugin:
 
 ## 4. The gate
 
-Not set up yet: it comes at the PORTES state of the connection
-(socle:FLOW-0007), after the retrospective. Until then, check PHP syntax
-with `php84 -l <file>`, and the class hierarchy without starting GLPI (load
-`GlpiDev/vendor/autoload.php`, define `PLUGIN_IREST_VERSION`, then the files
-of `src/`).
+`verifier.json`, at the root of this repository, is run by the hub:
+
+    python ../codex-fondations/outils/verifier.py --racine .
+
+Two required steps (socle:STD-0004, E1, E2 and E5):
+
+- `codex_lint`, the lint of the whole hub corpus: it fails closed without
+  the hub, and an error in any space of the hub turns it red;
+- `php_syntax`, `php -l` on every PHP file, tracked or new, with the `php`
+  of the PATH (`.github/scripts/lint-php.sh`); the release workflow runs
+  the same check under PHP 8.2, 8.3 and 8.4.
+
+No unit tests, automated end-to-end run nor anti-drift test of
+operability yet (E3, E4, E8): debts in `TODO.md` (irest-glpi:REF-0001,
+J-014). Check the class hierarchy without starting GLPI: load
+`GlpiDev/vendor/autoload.php`, define `PLUGIN_IREST_VERSION`, then the
+files of `src/`.
 
 ## 5. Opening a session
 
@@ -223,5 +235,6 @@ Rule: socle:STD-0005 — Task tracking.
   J-003) and from the space `irest-dolibarr` of the other companion.
 - Entry report: hub `TODO.md`, section "Raccordement de iRest for GLPI"
   (closed).
-- Next: retrospective (socle:FLOW-0008), then gate and closing
-  (socle:FLOW-0007); see `TODO.md`.
+- Retrospective (socle:FLOW-0008) closed on 2026-12-16
+  (irest-glpi:REPORT-0001); gate set up on 2026-12-16 (section 4,
+  irest-glpi:REF-0001, J-014).

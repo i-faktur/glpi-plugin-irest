@@ -20,7 +20,6 @@ test register `irest-glpi:REF-0002` (hub), never this file
 
 No open P0.
 
-- P1 — Gate (socle:FLOW-0007, PORTES); retrospective done on 2026-12-16
 - P1 — Release version 1.3.0 (commit `3a04788`)
 
 ## Current development
@@ -68,6 +67,29 @@ Hub: `../codex-fondations`. Entry report: hub `TODO.md`, section
       irest-glpi:REF-0002, test data irest-glpi:REF-0003, line in
       `PILOTAGE.md`, section 11, initial inventory. Done on 2026-12-16
       (irest-glpi:REF-0001, J-003)
+- [x] [P1] Set up the gate (socle:FLOW-0007, PORTES) and close the
+      connection. Done on 2026-12-16: `verifier.json` with `codex_lint`
+      and `php_syntax`, tried on a true green and three false greens; E3,
+      E4 and E8 raised as debts below; connection closed, stage VIVANT
+      (irest-glpi:REF-0001, J-014; irest-glpi:SESSION-0001)
+
+## Gate debts
+
+Requirements of socle:STD-0004 that apply to a plugin in service and that
+the gate does not run yet; raised as debts by the decision-maker on
+2026-12-16 (irest-glpi:REF-0001, J-014). Until then, trials go through the
+test register irest-glpi:REF-0002.
+
+- [ ] [P2] [DETTE] (decision-maker) E3: unit tests of the classes without
+      GLPI state (`HoursBanks` sort and filters, `Prerequisites` states,
+      `Installer::expectedRights()`), with a step `tests_unitaires` in
+      `verifier.json`
+- [ ] [P2] [DETTE] (decision-maker) E4: an automated end-to-end run (smoke)
+      against GlpiDev, with a step `e2e` in `verifier.json`
+- [ ] [P2] [DETTE] (decision-maker) E8: anti-drift test of operability:
+      every state shown to a user also reachable by the console
+      `plugins:irest:install --format=json` or `irest.log`, checked by a
+      test
 
 ## Questions of the retrospective
 
