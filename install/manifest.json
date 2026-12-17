@@ -19,7 +19,7 @@
         },
         {
             "key": "entity",
-            "bits": 4,
+            "bits": 6,
             "write": true
         },
         {
