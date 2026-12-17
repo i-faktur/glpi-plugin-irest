@@ -97,19 +97,23 @@ Open questions of irest-glpi:REPORT-0001 (2026-12-16), each with the
 default the agent proposed; detail in the draft named. Q9 is the release
 line of "Current development" above.
 
-- [ ] [P2] (decision-maker) Q5: accept the list of API versions decided by
+- [ ] [P2] Q5: accept the list of API versions decided by
       irest:ADR-0007, D7 instead of the strict equality `API_VERSION = 1`
-      (irest-glpi:SPEC-0002); default: yes, with the next version
-- [ ] [P2] (decision-maker) Q6: lot 6 of the i-REST rights control, signal
+      (irest-glpi:SPEC-0002); default: yes, with the next version — decided
+      on 2026-12-17 (irest-glpi:REF-0001, J-016): yes; to implement
+- [ ] [P2] Q6: lot 6 of the i-REST rights control, signal
       the default profile of new users and the notification "Password
-      initialization" (irest-glpi:SPEC-0003); default: yes
+      initialization" (irest-glpi:SPEC-0003); default: yes — decided on
+      2026-12-17 (J-017): check and warn, never change them; to implement
 - [x] [P2] (decision-maker) Q7: add to `CHANGELOG.md` and to the version
       table of `README.md` the rights of the quoted services added to the
       manifest by `043d1b1` (irest-glpi:SPEC-0004); default: with the
       release 1.3.0. Done with the release 1.3.0, on 2026-12-16
-- [ ] [P2] (decision-maker) Q8: try the console command
+- [ ] [P2] Q8: try the console command
       `plugins:irest:install` on the development master
-      (irest-glpi:SPEC-0004); default: yes, test register R-021
+      (irest-glpi:SPEC-0004); default: yes, test register R-021 — decided on
+      2026-12-17 (J-018): yes; once it succeeds, make 1.3.0 the recommended
+      version in the i-REST catalogue
 - [ ] [P2] (decision-maker) Q10: PHPStan and PHP-CS-Fixer, required by
       local:STD-0006 (irest-glpi:ADR-0001); default: not for now
 - [ ] [P3] (decision-maker) Q4: balance of the bank of hours on the ticket,
@@ -121,8 +125,9 @@ line of "Current development" above.
 - [ ] [P3] (decision-maker) Q12: write "11 (not tried yet)" in `README.md`
       until GLPI 11 is tried (irest-glpi:ADR-0001); default: with the next
       release
-- [ ] [P3] (decision-maker) Q13: show the recommended version and the
+- [ ] [P3] Q13: show the recommended version and the
       download link given by `/status` (irest-glpi:SPEC-0002); default: yes
+      — decided on 2026-12-17 (J-016): yes; to implement
 
 ## Trials to do (version 1.3.0, commit `3a04788`)
 
