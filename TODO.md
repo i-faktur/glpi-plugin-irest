@@ -83,6 +83,9 @@ Hub: `../codex-fondations`. Entry report: hub `TODO.md`, section
       and `php_syntax`, tried on a true green and three false greens; E3,
       E4 and E8 raised as debts below; connection closed, stage VIVANT
       (irest-glpi:REF-0001, J-014; irest-glpi:SESSION-0001)
+- [ ] Enable the feature sheets (local:STD-0012, F2): create the registers
+  and run the initial inventory; requested by the decision-maker from
+  the hub dashboard on 2026-12-18.
 
 ## Gate debts
 
