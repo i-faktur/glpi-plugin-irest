@@ -36,6 +36,10 @@ Nothing below is done; everything is done on approval.
       the Dolibarr companion); showing them in push mode needs i-REST to
       write a document per affair
   - Decision-maker's answer (2026-12-18, hub dashboard): yes, go ahead
+  - Next step, 2026-12-18: this changes the contract with i-REST on both sides
+    (documents written in push mode, and for GLPI for Dolibarr a way back for
+    the decisions on the overruns), so it needs a design first: an RFC in the
+    irest space, proposed to the decision-maker before any code
 - [ ] [P3] Report the entries of `.claude/notes/documentation-utilisateur.md`
       into the user documentation, on the decision-maker's request
       (local:STD-0002, G9)
@@ -81,18 +85,22 @@ the gate does not run yet; raised as debts by the decision-maker on
 2026-12-16 (irest-glpi:REF-0001, J-014). Until then, trials go through the
 test register irest-glpi:REF-0002.
 
-- [ ] [P2] [DETTE] (decision-maker) E3: unit tests of the classes without
-      GLPI state (`HoursBanks` sort and filters, `Prerequisites` states,
+- [x] [P2] [DETTE] (decision-maker) E3: unit tests of the classes without GLPI
+      state (`HoursBanks` sort and filters, `Prerequisites` states,
       `Installer::expectedRights()`), with a step `tests_unitaires` in
-      `verifier.json`
+      `verifier.json` — done 2026-12-18: recorded in the test register
+      (irest-glpi:REF-0002, R-034; hub `800bb0a`)
   - Decision-maker's answer (2026-12-18, hub dashboard): record it in the test register
-- [ ] [P2] [DETTE] (decision-maker) E4: an automated end-to-end run (smoke)
-      against GlpiDev, with a step `e2e` in `verifier.json`
+- [x] [P2] [DETTE] (decision-maker) E4: an automated end-to-end run (smoke)
+      against GlpiDev, with a step `e2e` in `verifier.json` — done 2026-12-18:
+      recorded in the test register (irest-glpi:REF-0002, R-035; hub
+      `800bb0a`)
   - Decision-maker's answer (2026-12-18, hub dashboard): record it in the test register
-- [ ] [P2] [DETTE] (decision-maker) E8: anti-drift test of operability:
-      every state shown to a user also reachable by the console
-      `plugins:irest:install --format=json` or `irest.log`, checked by a
-      test
+- [x] [P2] [DETTE] (decision-maker) E8: anti-drift test of operability: every
+      state shown to a user also reachable by the console
+      `plugins:irest:install --format=json` or `irest.log`, checked by a test
+      — done 2026-12-18: recorded in the test register (irest-glpi:REF-0002,
+      R-036; hub `800bb0a`)
   - Decision-maker's answer (2026-12-18, hub dashboard): record it in the test register
 
 ## Questions of the retrospective
@@ -118,8 +126,12 @@ line of "Current development" above.
       (irest-glpi:SPEC-0004); default: yes, test register R-021 — decided on
       2026-12-17 (J-018): yes; once it succeeds, make 1.3.0 the recommended
       version in the i-REST catalogue
-- [ ] [P2] (decision-maker) Q10: PHPStan and PHP-CS-Fixer, required by
-      local:STD-0006 (irest-glpi:ADR-0001); default: not for now
+- [x] [P2] (decision-maker) Q10: PHPStan and PHP-CS-Fixer, required by
+      local:STD-0006 (irest-glpi:ADR-0001); default: not for now — done
+      2026-12-18: `phpstan.neon.dist` (level 6, against the sources of
+      GlpiDev), `.php-cs-fixer.dist.php` (PSR-12), steps `phpstan` and
+      `php_cs_fixer` of `verifier.json`, run with the tools of i-REST as in
+      Module-iREST; four findings of PHPStan fixed
   - Decision-maker's answer (2026-12-18, hub dashboard): yes, go ahead
 - [ ] [P3] (decision-maker) Q4: balance of the bank of hours on the ticket,
       and a tile "Banks of hours" on the home page of the simplified

@@ -30,6 +30,8 @@ final class Affair extends CommonGLPI
 
     /**
      * Name of the tab of a project, in the standard interface only.
+     *
+     * @return string
      */
     public function getTabNameForItem(CommonGLPI $item, $withtemplate = 0)
     {

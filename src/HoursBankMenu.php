@@ -48,6 +48,8 @@ class HoursBankMenu extends CommonGLPI
 
     /**
      * Icon of the plugin (Tabler).
+     *
+     * @return string
      */
     public static function getIcon()
     {

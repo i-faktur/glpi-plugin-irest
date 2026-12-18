@@ -1,0 +1,18 @@
+# Static analysis of Dolibarr for GLPI (i-REST), step "phpstan" of the gate (local:STD-0006, P13; Q10 of TODO.md).
+# The sources of GLPI are scanned, never analysed: those of GlpiDev, next to this repository, so that the plugin is
+# checked against the GLPI it is tried on. To read another GLPI, copy this file to phpstan.neon (not versioned, read
+# first by PHPStan) and change the paths.
+parameters:
+	level: 6
+	phpVersion: 80200
+	paths:
+		- front
+		- src
+		- hook.php
+		- setup.php
+	bootstrapFiles:
+		- dev/phpstan/bootstrap.php
+	scanDirectories:
+		- ../GlpiDev/src
+		- ../GlpiDev/inc
+	tmpDir: .phpstan-cache

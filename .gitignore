@@ -1,0 +1,3 @@
+/.phpstan-cache/
+/phpstan.neon
+/.php-cs-fixer.cache

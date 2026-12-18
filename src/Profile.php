@@ -78,6 +78,8 @@ class Profile extends \Profile
     /**
      * Rights of the plugin.
      *
+     * @param bool $all
+     *
      * @return list<array<string, mixed>>
      */
     public static function getAllRights($all = false): array

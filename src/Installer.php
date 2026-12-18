@@ -211,8 +211,8 @@ final class Installer
             return;
         }
         $user->update(['id' => $user->getID(), 'is_active' => 0]);
-        $user->getFromDB($user->getID());
-        if (empty($user->fields['is_active'])) {
+        $check = new User();
+        if ($check->getFromDB($user->getID()) && empty($check->fields['is_active'])) {
             \Config::setConfigurationValues(Config::CONTEXT, [self::KEY_DISABLED => '1']);
         }
     }
