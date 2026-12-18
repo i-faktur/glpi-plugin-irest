@@ -4,6 +4,8 @@ All notable changes of Dolibarr for GLPI (i-REST). Versions follow [Semantic Ver
 
 ## [Unreleased]
 
+## [1.4.0] - 2026-12-18
+
 ### Added
 - Tab "Affair" in mode push (irest:ADR-0011, irest-glpi:SPEC-0005): the affair of the project is read in the document
   `affairs-<entity>` that i-REST writes for each linked customer, looked for in the entity of the project, then in its

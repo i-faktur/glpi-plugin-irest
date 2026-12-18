@@ -49,7 +49,7 @@ push).
 | 1.2.0 | 1.0.0 or later | read, push, setup at the installation (manifest exported by i-REST) |
 | 1.2.1 | 1.0.0 or later | as 1.2.0, the setup also gives the rights of the GLPI metrics |
 | 1.3.0 | with the routes `/api/v1/quote-projects` | as 1.2.1; tab "Affair" of the projects in read only, state "Annulé", setup with the rights of the quoted services |
-| next | with the documents `affairs-<entity>` (irest:ADR-0011) | as 1.3.0; tab "Affair" also in mode push |
+| 1.4.0 | with the documents `affairs-<entity>` (irest:ADR-0011) | as 1.3.0; tab "Affair" also in mode push |
 
 Version 1.0.0 was never released. i-REST 1.0.0-rc.1 and 1.0.0-rc.2 have no API for the companion applications.
 
