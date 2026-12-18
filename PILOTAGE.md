@@ -172,6 +172,9 @@ in the hub list `REMONTEES.md` when it appears (local:STD-0008).
   Translation values in `locales/fr_FR.po`, `en_GB.po` and `de_DE.po` are
   in their own language. The hub corpus stays in French; exchanges with the
   agent stay in French.
+- **Languages of the project**: no "Languages:" line, so the default set of
+  local:STD-0002, G3 applies, brick by brick; French is the source language.
+  The plugin's translation files (`locales/*.po`) cover that set.
 - Targets: GLPI 11 and 12, PHP 8.2 or later; HTTP calls to i-REST through
   the Guzzle client of GLPI.
 - Naming: imposed names stay (key `irest`, `plugin_*_irest`, rights
