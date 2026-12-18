@@ -1,7 +1,7 @@
 <?php
 
 /**
- * iRest for GLPI: companion plugin of the i-REST application.
+ * Dolibarr for GLPI (i-REST): companion plugin of the i-REST application.
  *
  * @copyright 2026 I-Motion SARL
  * @license   GPL-3.0-or-later, see the LICENSE file
@@ -63,7 +63,7 @@ function plugin_init_irest(): void
 function plugin_version_irest(): array
 {
     return [
-        'name'         => 'iRest for GLPI',
+        'name'         => 'Dolibarr for GLPI (i-REST)',
         'version'      => PLUGIN_IREST_VERSION,
         'author'       => 'I-Motion SARL',
         'license'      => 'GPL-3.0-or-later',

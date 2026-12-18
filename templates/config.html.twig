@@ -33,7 +33,7 @@
         </div>
     {% else %}
         <div class="card-body">
-            <p class="text-muted">{{ __('iRest for GLPI shows to the users the banks of hours computed by i-REST and creates in GLPI what the workflows of i-REST need. The key is issued in i-REST, on the screen of the GLPI connection (Companion application).', 'irest') }}</p>
+            <p class="text-muted">{{ __('Dolibarr for GLPI (i-REST) shows to the users the banks of hours computed by i-REST and creates in GLPI what the workflows of i-REST need. The key is issued in i-REST, on the screen of the GLPI connection (Companion application).', 'irest') }}</p>
             {{ fields.textField('url', url, __('Address of i-REST', 'irest'), {'placeholder': 'https://irest.example.com'}) }}
             {{ fields.passwordField('api_key', '', __('Key of the API of i-REST', 'irest'), {
                 'helper': has_key ? __('A key is saved. Leave blank to keep it.', 'irest') : __('No key saved yet.', 'irest'),

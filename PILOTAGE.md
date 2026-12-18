@@ -10,7 +10,7 @@ this is the file to correct.
 
 ## 1. This repository in five lines
 
-iRest for GLPI is a GLPI plugin by I-Motion SARL, its authors: there is no
+Dolibarr for GLPI (i-REST) is a GLPI plugin by I-Motion SARL, its authors: there is no
 upstream to follow. It is the GLPI companion of i-REST (irest:ADR-0007): it
 shows what i-REST computes (banks of hours, and since 1.3.0 the affairs of
 quoted services) and creates what i-REST declares (prerequisites, and since

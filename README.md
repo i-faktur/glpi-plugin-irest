@@ -1,4 +1,4 @@
-# iRest for GLPI
+# Dolibarr for GLPI (i-REST)
 
 GLPI plugin of I-Motion, companion of the **i-REST** application (billing of GLPI tickets in Dolibarr, creation of
 the GLPI entities and users of the Dolibarr customers). It computes nothing: it shows what i-REST computes and
@@ -43,7 +43,7 @@ screen *Companion application* of the connection and in its online help (minimum
 and its download), and refuses an older one (calls answered `426` in mode read, nothing but its state written in mode
 push).
 
-| iRest for GLPI | i-REST | Modes |
+| Dolibarr for GLPI (i-REST) | i-REST | Modes |
 | --- | --- | --- |
 | 1.1.0 | 1.0.0 or later | read, push |
 | 1.2.0 | 1.0.0 or later | read, push, setup at the installation (manifest exported by i-REST) |
@@ -57,7 +57,7 @@ Version 1.0.0 was never released. i-REST 1.0.0-rc.1 and 1.0.0-rc.2 have no API f
 1. Download `glpi-irest-X.Y.Z.tar.bz2` (link on the screen *Companion application* of i-REST, or the releases) and
    extract it in the directory `plugins` of GLPI, which receives the directory `irest` (the name must stay `irest`).
    To update, replace this directory, then *Setup > Plugins*: *Update*.
-2. *Setup > Plugins*: install, then enable *iRest for GLPI*. On a GLPI not yet configured for i-REST, this creates the
+2. *Setup > Plugins*: install, then enable *Dolibarr for GLPI (i-REST)*. On a GLPI not yet configured for i-REST, this creates the
    profile *i-REST API*, the API user `irest-api` and the API client *i-REST*; page *Preparation*: enable the REST API
    and generate the tokens, shown once, to copy into the i-REST connection. From the command line, as the user of the
    site: `php bin/console plugins:irest:install --enable-api --generate-token --format=json`.

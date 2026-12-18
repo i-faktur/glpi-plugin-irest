@@ -1,6 +1,14 @@
 # Changelog
 
-All notable changes of iRest for GLPI. Versions follow [Semantic Versioning](https://semver.org/).
+All notable changes of Dolibarr for GLPI (i-REST). Versions follow [Semantic Versioning](https://semver.org/).
+
+## [Unreleased]
+
+### Changed
+- Name shown to the users: *Dolibarr for GLPI (i-REST)*, formerly *iRest for GLPI*, and a short description that
+  says the plugin shows the banks of hours computed by i-REST from the Dolibarr contracts, with no direct connection
+  to Dolibarr (decision of 2026-12-18, irest-glpi:REF-0001). Catalogues `.po` and `.mo` updated. The technical names
+  do not change: key `irest`, namespace `GlpiPlugin\Irest`, tables, rights and archive `glpi-irest-X.Y.Z.tar.bz2`.
 
 ## [1.3.0] - 2026-12-16
 
