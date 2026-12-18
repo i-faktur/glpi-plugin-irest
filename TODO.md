@@ -50,6 +50,32 @@ Nothing below is done; everything is done on approval.
       into the user documentation, on the decision-maker's request
       (local:STD-0002, G9)
 
+## Recipe campaign of the test plan 1.0.0 (irest-glpi:REPORT-0002, 2026-12-18)
+
+The 28 "IA" points of irest-glpi:GUIDE-0001 1.0.0 run by the AI on GlpiDev,
+validated by the decision-maker: 18 OK, 1 KO, 3 blocked (requalified by
+R-039 to R-041 of irest-glpi:REF-0002), 6 not applicable.
+
+- [ ] [P2] CTG-01 KO: an expired bank of hours (contract CT2610-0003, ended
+      2026-11-02) is not greyed; `templates/hoursbanks_all.html.twig` greys
+      a bank only when `bank.closed`. Grey an expired bank too, or decide
+      that it stays as it is and correct the plan (decision-maker)
+- [ ] [P2] The box "Effacer" under "Clé de l'API d'i-REST" has no effect:
+      `_blank_api_key` is read nowhere and `Config::save()` keeps the key
+      when the field is empty, so the key cannot be cleared from the screen
+      (the campaign cleared it in the database)
+- [ ] [P3] After "Vérifier" or "Sauvegarder" in the tab "iRest", GLPI goes
+      back to the tab "Configuration générale" (CFG-05)
+- [ ] [P3] Every save, even a refused one, also shows the result of a
+      connection test (CFG-02)
+- [ ] [P3] Tab "Affaire" when i-REST cannot read the time spent (AFF-06):
+      "Passé (h)" shows 0.00 instead of an empty cell
+- [ ] [P3] (decision-maker) Plan corrections found by the campaign: INS-02
+      preamble "comme GlpiDev" is wrong (GlpiDev was set up by the plugin);
+      PRE-01 expects "Créé : Groupe « … »", the page says "Créé : <name>";
+      CTG-03 expects a menu entry "Contingents", the simplified interface
+      shows "Plugins" > "Dolibarr for GLPI (i-REST)"
+
 ## Hub connection
 
 Space `irest-glpi`, root `projets/irest-glpi`, corpus in the hub (J-001).
