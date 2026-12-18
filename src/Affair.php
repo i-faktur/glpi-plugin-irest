@@ -20,7 +20,8 @@ use Toolbox;
 /**
  * Tab "Affair" of the GLPI projects (irest:SPEC-0013): the profitability of the affair of quoted services i-REST keeps
  * for the project, line by line (planned, spent within the package, overrun, overrun billed again, supplements), read
- * only; the decisions on the overruns are taken in Dolibarr. Mode "read" only. Also creates, at the installation, the
+ * only; the decisions on the overruns are taken in Dolibarr. In mode "push", the affair is read in the document of the
+ * affairs of the entity of the project or of a parent (irest:ADR-0011). Also creates, at the installation, the
  * project state "Annulé" i-REST gives to the project tasks of the lines removed from a quote.
  */
 final class Affair extends CommonGLPI
@@ -54,7 +55,7 @@ final class Affair extends CommonGLPI
         $error = null;
         $notAffair = false;
         try {
-            $affair = self::affair(Client::fromConfig()->affair($item->getID()));
+            $affair = self::affair(Client::fromConfig()->affair($item->getID(), HoursBanks::entitiesOf((int) $item->fields['entities_id'])));
         } catch (ClientException $exception) {
             $notAffair = $exception->reason === 'no_affair';
             $error = $notAffair ? null : $exception->userMessage();

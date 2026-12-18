@@ -40,6 +40,12 @@ Nothing below is done; everything is done on approval.
     (documents written in push mode, and for GLPI for Dolibarr a way back for
     the decisions on the overruns), so it needs a design first: an RFC in the
     irest space, proposed to the decision-maker before any code
+  - Done 2026-12-18: irest:RFC-0004 and irest:ADR-0011 signed,
+    irest-glpi:SPEC-0005 updated and signed; i-REST writes the documents
+    (`424cdf9`); the tab reads `affairs-<entity>` in mode push. Remaining:
+    release 1.4.0 (on approval), trials R-037 and R-038 of
+    irest-glpi:REF-0002 in GlpiDev, mark the push part of SPEC-0005 done
+    (decision-maker)
 - [ ] [P3] Report the entries of `.claude/notes/documentation-utilisateur.md`
       into the user documentation, on the decision-maker's request
       (local:STD-0002, G9)

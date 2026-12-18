@@ -114,11 +114,12 @@ final class HoursBanks
     }
 
     /**
-     * Entity and its parents, nearest first.
+     * Entity and its parents, nearest first; also the entities where the tab "Affair" looks for the affair of a
+     * project in mode "push".
      *
      * @return list<int>
      */
-    private static function entitiesOf(int $entityId): array
+    public static function entitiesOf(int $entityId): array
     {
         $entities = [];
         $entity = new Entity();

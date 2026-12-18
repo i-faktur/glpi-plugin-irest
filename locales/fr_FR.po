@@ -386,9 +386,6 @@ msgstr "Passé (h)"
 msgid "Supplements (h)"
 msgstr "Suppléments (h)"
 
-msgid "The affairs of quoted services are shown in mode read only (Setup > General, tab iRest)."
-msgstr "Les affaires des prestations sur devis ne s'affichent qu'en mode lecture (Configuration > Générale, onglet iRest)."
-
 msgid "This project is not the one of an affair of quoted services in i-REST."
 msgstr "Ce projet n'est celui d'aucune affaire de prestations sur devis dans i-REST."
 

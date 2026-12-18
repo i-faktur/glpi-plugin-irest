@@ -384,9 +384,6 @@ msgstr ""
 msgid "Supplements (h)"
 msgstr ""
 
-msgid "The affairs of quoted services are shown in mode read only (Setup > General, tab iRest)."
-msgstr ""
-
 msgid "This project is not the one of an affair of quoted services in i-REST."
 msgstr ""
 

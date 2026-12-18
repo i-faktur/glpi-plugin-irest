@@ -386,9 +386,6 @@ msgstr "Aufgewendet (h)"
 msgid "Supplements (h)"
 msgstr "Zusatzleistungen (h)"
 
-msgid "The affairs of quoted services are shown in mode read only (Setup > General, tab iRest)."
-msgstr "Die Vorhaben mit Leistungen nach Angebot werden nur im Modus Lesen angezeigt (Einrichtung > Allgemein, Registerkarte iRest)."
-
 msgid "This project is not the one of an affair of quoted services in i-REST."
 msgstr "Dieses Projekt gehört zu keinem Vorhaben mit Leistungen nach Angebot in i-REST."
 

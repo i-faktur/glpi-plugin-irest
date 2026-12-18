@@ -35,6 +35,12 @@ class Document extends CommonDBTM
     /** Start of the key of the banks of hours of a customer, followed by the id of its entity. */
     public const HOURS_BANKS_PREFIX = 'hours-banks-';
 
+    /**
+     * Start of the key of the affairs of quoted services of a customer, followed by the id of its entity: the affairs
+     * whose GLPI project is in this entity or its sub-entities (irest:ADR-0011).
+     */
+    public const AFFAIRS_PREFIX = 'affairs-';
+
     /** State of the prerequisites, written by the plugin and read back by i-REST. */
     public const PREREQUISITES_REPORT = 'prerequisites-report';
 

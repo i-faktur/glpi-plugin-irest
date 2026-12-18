@@ -4,6 +4,15 @@ All notable changes of Dolibarr for GLPI (i-REST). Versions follow [Semantic Ver
 
 ## [Unreleased]
 
+### Added
+- Tab "Affair" in mode push (irest:ADR-0011, irest-glpi:SPEC-0005): the affair of the project is read in the document
+  `affairs-<entity>` that i-REST writes for each linked customer, looked for in the entity of the project, then in its
+  parents, as the banks of hours; without any such document, the usual messages "not written yet" or "not linked".
+  Needs i-REST with the documents of the affairs; with an older i-REST the tab says the data are not written.
+
+### Removed
+- Message "The affairs of quoted services are shown in mode read only" (catalogues `.po` and `.mo` updated).
+
 ### Changed
 - Name shown to the users: *Dolibarr for GLPI (i-REST)*, formerly *iRest for GLPI*, and a short description that
   says the plugin shows the banks of hours computed by i-REST from the Dolibarr contracts, with no direct connection

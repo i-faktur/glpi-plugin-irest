@@ -132,15 +132,23 @@ final class Client
     }
 
     /**
-     * Affair of quoted services of a GLPI project, line by line, as i-REST computes it (mode "read" only).
+     * Affair of quoted services of a GLPI project, line by line, as i-REST computes it.
+     *
+     * @param list<int> $entities entity of the project and its parents, nearest first: read in mode "push" only, where
+     *                            the affair is looked for in the documents of the affairs of these entities
      *
      * @return array<string, mixed>
      *
-     * @throws ClientException "no_affair" when the project is not the one of an affair, "read_mode_only" in mode "push"
+     * @throws ClientException "no_affair" when the project is not the one of an affair
      */
-    public function affair(int $projectId): array
+    public function affair(int $projectId, array $entities = []): array
     {
-        return $this->call('GET', 'quote-projects/affair', ['project' => (string) $projectId]);
+        $query = ['project' => (string) $projectId];
+        if ($this->push) {
+            $query['entities'] = implode(',', $entities);
+        }
+
+        return $this->call('GET', 'quote-projects/affair', $query);
     }
 
     /**
@@ -156,11 +164,6 @@ final class Client
     private function call(string $method, string $path, array $query = [], ?array $body = null): array
     {
         if ($this->push) {
-            if (str_starts_with($path, 'quote-projects/')) {
-                // i-REST writes no document of the affairs: they need the mode "read"
-                throw new ClientException('read_mode_only');
-            }
-
             return $this->local($method, $path, $query, $body);
         }
         $options = [
@@ -204,14 +207,15 @@ final class Client
     /**
      * Answer of a call read in the documents written by i-REST (mode "push"); the report of the prerequisites is
      * written as a document that i-REST reads back. The banks of hours of a customer are those of the first entity
-     * of the list that has a document, as i-REST answers.
+     * of the list that has a document, as i-REST answers. The affair of a project is looked for in the documents of
+     * the affairs of the entities of the list, nearest first (irest:ADR-0011).
      *
      * @param array<string, string>     $query
      * @param array<string, mixed>|null $body
      *
      * @return array<string, mixed>
      *
-     * @throws ClientException "not_pushed", "not_linked" or "invalid_response"
+     * @throws ClientException "not_pushed", "not_linked", "no_affair" or "invalid_response"
      */
     private function local(string $method, string $path, array $query, ?array $body): array
     {
@@ -231,6 +235,23 @@ final class Client
             }
             // i-REST writes one document per linked entity: none means not linked (or nothing written yet)
             throw new ClientException(Document::lastWrite() !== null ? 'not_linked' : 'not_pushed');
+        }
+        if ($path === 'quote-projects/affair') {
+            $linked = false;
+            foreach (array_filter(explode(',', $query['entities'] ?? ''), 'ctype_digit') as $entityId) {
+                $document = Document::read(Document::AFFAIRS_PREFIX . $entityId);
+                if ($document === null) {
+                    continue;
+                }
+                $linked = true;
+                foreach ((array) (self::decoded($document['content'])['affairs'] ?? []) as $answer) {
+                    if (is_array($answer) && (string) ($answer['affair']['project'] ?? '') === ($query['project'] ?? '')) {
+                        return $answer;
+                    }
+                }
+            }
+            // i-REST writes one document per linked customer of a workflow of quoted services
+            throw new ClientException($linked ? 'no_affair' : (Document::lastWrite() !== null ? 'not_linked' : 'not_pushed'));
         }
         $keys = ['status' => Document::STATUS, 'prerequisites' => Document::PREREQUISITES, 'hours-banks/overview' => Document::HOURS_BANKS_OVERVIEW];
         $document = isset($keys[$path]) ? Document::read($keys[$path]) : null;
