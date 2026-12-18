@@ -35,6 +35,7 @@ Nothing below is done; everything is done on approval.
       tab "Affair" works in read mode only (decision of 2026-12-16, as for
       the Dolibarr companion); showing them in push mode needs i-REST to
       write a document per affair
+  - Decision-maker's answer (2026-12-18, hub dashboard): yes, go ahead
 - [ ] [P3] Report the entries of `.claude/notes/documentation-utilisateur.md`
       into the user documentation, on the decision-maker's request
       (local:STD-0002, G9)
@@ -84,12 +85,15 @@ test register irest-glpi:REF-0002.
       GLPI state (`HoursBanks` sort and filters, `Prerequisites` states,
       `Installer::expectedRights()`), with a step `tests_unitaires` in
       `verifier.json`
+  - Decision-maker's answer (2026-12-18, hub dashboard): record it in the test register
 - [ ] [P2] [DETTE] (decision-maker) E4: an automated end-to-end run (smoke)
       against GlpiDev, with a step `e2e` in `verifier.json`
+  - Decision-maker's answer (2026-12-18, hub dashboard): record it in the test register
 - [ ] [P2] [DETTE] (decision-maker) E8: anti-drift test of operability:
       every state shown to a user also reachable by the console
       `plugins:irest:install --format=json` or `irest.log`, checked by a
       test
+  - Decision-maker's answer (2026-12-18, hub dashboard): record it in the test register
 
 ## Questions of the retrospective
 
@@ -116,6 +120,7 @@ line of "Current development" above.
       version in the i-REST catalogue
 - [ ] [P2] (decision-maker) Q10: PHPStan and PHP-CS-Fixer, required by
       local:STD-0006 (irest-glpi:ADR-0001); default: not for now
+  - Decision-maker's answer (2026-12-18, hub dashboard): yes, go ahead
 - [ ] [P3] (decision-maker) Q4: balance of the bank of hours on the ticket,
       and a tile "Banks of hours" on the home page of the simplified
       interface (irest-glpi:SPEC-0001); default: yes, later
