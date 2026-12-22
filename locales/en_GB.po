@@ -1,9 +1,9 @@
-# Dolibarr for GLPI (i-REST), translations (en_GB)
+# i-REST (GLPI plugin), translations (en_GB)
 # Copyright (C) 2026 I-Motion SARL
 # This file is distributed under the same license as the plugin (GPL-3.0-or-later).
 msgid ""
 msgstr ""
-"Project-Id-Version: Dolibarr for GLPI (i-REST) 1.4.0\n"
+"Project-Id-Version: i-REST 1.4.0\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -232,8 +232,8 @@ msgstr "i-REST refuses the key of the configuration: issue a new one in i-REST (
 msgid "i-REST writes the banks of hours and the prerequisites here through the API of GLPI and reads back the state of the prerequisites: this GLPI never calls i-REST. Choose the same mode in i-REST (screen of the GLPI connection, Companion application), and give the profile of its API user the right \"Data sent by i-REST\" (tab iRest of the profiles)."
 msgstr "i-REST writes the banks of hours and the prerequisites here through the API of GLPI and reads back the state of the prerequisites: this GLPI never calls i-REST. Choose the same mode in i-REST (screen of the GLPI connection, Companion application), and give the profile of its API user the right \"Data sent by i-REST\" (tab iRest of the profiles)."
 
-msgid "Dolibarr for GLPI (i-REST) shows to the users the banks of hours computed by i-REST and creates in GLPI what the workflows of i-REST need. The key is issued in i-REST, on the screen of the GLPI connection (Companion application)."
-msgstr "Dolibarr for GLPI (i-REST) shows to the users the banks of hours computed by i-REST and creates in GLPI what the workflows of i-REST need. The key is issued in i-REST, on the screen of the GLPI connection (Companion application)."
+msgid "This plugin shows to the users the banks of hours computed by i-REST and creates in GLPI what the workflows of i-REST need. The key is issued in i-REST, on the screen of the GLPI connection (Companion application)."
+msgstr "This plugin shows to the users the banks of hours computed by i-REST and creates in GLPI what the workflows of i-REST need. The key is issued in i-REST, on the screen of the GLPI connection (Companion application)."
 
 msgid "iRest is not configured yet: address of i-REST and key of its API (Setup > General, tab iRest)."
 msgstr "iRest is not configured yet: address of i-REST and key of its API (Setup > General, tab iRest)."

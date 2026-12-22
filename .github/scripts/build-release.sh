@@ -1,5 +1,5 @@
 #!/bin/sh
-# Builds the archive of a release of Dolibarr for GLPI (i-REST), to unpack in the folder plugins of GLPI:
+# Builds the archive of a release of the i-REST plugin for GLPI, to unpack in the folder plugins of GLPI:
 # glpi-irest-X.Y.Z.tar.bz2, with the folder irest/ at its root and its translations compiled, and its SHA-256.
 #
 # Usage: build-release.sh vX.Y.Z [tree]

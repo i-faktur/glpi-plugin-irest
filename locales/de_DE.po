@@ -1,9 +1,9 @@
-# Dolibarr for GLPI (i-REST), translations (de_DE)
+# i-REST (GLPI plugin), translations (de_DE)
 # Copyright (C) 2026 I-Motion SARL
 # This file is distributed under the same license as the plugin (GPL-3.0-or-later).
 msgid ""
 msgstr ""
-"Project-Id-Version: Dolibarr for GLPI (i-REST) 1.4.0\n"
+"Project-Id-Version: i-REST 1.4.0\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -232,8 +232,8 @@ msgstr "i-REST lehnt den Schlüssel der Konfiguration ab: Erzeugen Sie in i-REST
 msgid "i-REST writes the banks of hours and the prerequisites here through the API of GLPI and reads back the state of the prerequisites: this GLPI never calls i-REST. Choose the same mode in i-REST (screen of the GLPI connection, Companion application), and give the profile of its API user the right \"Data sent by i-REST\" (tab iRest of the profiles)."
 msgstr "i-REST schreibt die Stundenkontingente und die Voraussetzungen über die API von GLPI hierher und liest den Zustand der Voraussetzungen zurück: Dieses GLPI ruft i-REST nie auf. Wählen Sie denselben Modus in i-REST (Bildschirm der GLPI-Verbindung, Begleitanwendung) und geben Sie dem Profil seines API-Benutzers das Recht „Von i-REST gesendete Daten“ (Reiter iRest der Profile)."
 
-msgid "Dolibarr for GLPI (i-REST) shows to the users the banks of hours computed by i-REST and creates in GLPI what the workflows of i-REST need. The key is issued in i-REST, on the screen of the GLPI connection (Companion application)."
-msgstr "Dolibarr for GLPI (i-REST) zeigt den Benutzern die von i-REST berechneten Stundenkontingente und legt in GLPI an, was die Workflows von i-REST brauchen. Der Schlüssel wird in i-REST erzeugt, auf der Seite der GLPI-Verbindung (Begleitanwendung)."
+msgid "This plugin shows to the users the banks of hours computed by i-REST and creates in GLPI what the workflows of i-REST need. The key is issued in i-REST, on the screen of the GLPI connection (Companion application)."
+msgstr "Dieses Plugin zeigt den Benutzern die von i-REST berechneten Stundenkontingente und legt in GLPI an, was die Workflows von i-REST brauchen. Der Schlüssel wird in i-REST erzeugt, auf der Seite der GLPI-Verbindung (Begleitanwendung)."
 
 msgid "iRest is not configured yet: address of i-REST and key of its API (Setup > General, tab iRest)."
 msgstr "iRest ist noch nicht konfiguriert: Adresse von i-REST und Schlüssel seiner API (Einstellungen > Allgemein, Reiter iRest)."

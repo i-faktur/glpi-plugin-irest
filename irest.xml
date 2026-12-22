@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <root>
-    <name>Dolibarr for GLPI (i-REST)</name>
+    <name>i-REST</name>
     <key>irest</key>
     <state>stable</state>
     <logo></logo>
     <description>
         <short>
-            <en>Banks of hours of the customers from the Dolibarr contracts, computed by i-REST, and preparation of GLPI; no direct connection to Dolibarr.</en>
-            <fr>Contingents d'heures des clients tirés des contrats Dolibarr, calculés par i-REST, et préparation de GLPI ; aucune connexion directe à Dolibarr.</fr>
-            <de>Stundenkontingente der Kunden aus den Dolibarr-Verträgen, von i-REST berechnet, und Vorbereitung von GLPI; keine direkte Verbindung zu Dolibarr.</de>
+            <en>GLPI side of i-REST: banks of hours of the customers from the Dolibarr contracts, computed by i-REST, and preparation of GLPI; no direct connection to Dolibarr.</en>
+            <fr>Côté GLPI d'i-REST : contingents d'heures des clients tirés des contrats Dolibarr, calculés par i-REST, et préparation de GLPI ; aucune connexion directe à Dolibarr.</fr>
+            <de>GLPI-Seite von i-REST: Stundenkontingente der Kunden aus den Dolibarr-Verträgen, von i-REST berechnet, und Vorbereitung von GLPI; keine direkte Verbindung zu Dolibarr.</de>
         </short>
         <long>
             <en>Shows to the users the banks of hours computed by i-REST from the Dolibarr contracts, and creates in GLPI what the workflows of i-REST need.</en>

@@ -1,8 +1,15 @@
 # Changelog
 
-All notable changes of Dolibarr for GLPI (i-REST). Versions follow [Semantic Versioning](https://semver.org/).
+All notable changes of the i-REST plugin for GLPI (formerly "Dolibarr for GLPI (i-REST)"). Versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
+
+### Changed
+- Name shown to the users: **i-REST** (was *Dolibarr for GLPI (i-REST)*), in the plugin list of GLPI, the catalogue entry
+  `irest.xml`, the configuration page and the release title; the short description says it is the GLPI side of i-REST.
+  Catalogues `.po`, `.pot` and `.mo` updated (the sentence of the configuration page names "This plugin"). The
+  technical names do not change: key `irest`, namespace `GlpiPlugin\Irest`, tables, rights and archive
+  `glpi-irest-X.Y.Z.tar.bz2`.
 
 ## [1.4.0] - 2026-12-18
 
